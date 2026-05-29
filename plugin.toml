@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-metmuseum-objects"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Metropolitan Museum of Art collection object subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-metmuseum-objects"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "metmuseum.object/list",
+  "metmuseum.object/get",
+  "metmuseum.object/schema",
+  "health/check",
+]
+subject_kinds = ["metmuseum.object"]
+
+[[env]]
+key = "METMUSEUM_QUERY"
+description = "Optional Met Museum object search query. Defaults to sunflowers."
+required = false
+
+[[env]]
+key = "METMUSEUM_API_URL"
+description = "Optional Met Museum API base URL. Defaults to https://collectionapi.metmuseum.org/public/collection/v1."
+required = false
+
+[[env]]
+key = "METMUSEUM_LOCAL_QUERY"
+description = "Optional local text query applied to objects after fetch."
+required = false
+
+[[env]]
+key = "METMUSEUM_LIMIT"
+description = "Optional maximum object count from 1 to 50. Defaults to 10."
+required = false
+
+[[env]]
+key = "METMUSEUM_HAS_IMAGES"
+description = "Optional boolean for requiring images in search results. Defaults to true."
+required = false
+
+[[env]]
+key = "METMUSEUM_DEPARTMENT_ID"
+description = "Optional Met Museum department ID filter."
+required = false
